@@ -1,6 +1,70 @@
-## [홈페이지 구경하기](http://ec2-3-34-124-55.ap-northeast-2.compute.amazonaws.com/)
-게스트ID: rkwlakzpt(가지마켓) <br> 비밀번호: rkwlakzpt123(가지마켓123)
- <br> <br> <br><br>
+# 가지마켓 (gaji_market)
+
+**4인 팀으로 만든 Spring 기반 중고거래 플랫폼** — 팀장 김종호
+
+| 항목 | 내용 |
+| :--- | :--- |
+| **기간** | 2023.08.22 ~ 2023.10.30 (설계 · 구현/테스트 · 발표) |
+| **인원** | 4명 — **팀장 김종호**, 천영준 · 신정훈 · 백의헌 |
+| **역할** | 팀장 / **실시간 채팅(WebSocket·STOMP) 화면·기능 구현**, 공통 설정·README 정리 |
+| **백엔드** | Java 11, Spring Framework 5.3.19, Spring Security 5.7.5, MyBatis 3.5.9, JSP/JSTL, Tomcat 9 |
+| **DB** | Oracle 21c |
+| **실시간 통신** | WebSocket + STOMP (`/chat` 엔드포인트, `/pub` 발행 prefix) |
+| **외부 연동** | 아임포트 결제, Kakao Map · 우편번호, Cloudinary, Gmail SMTP |
+| **배포** | AWS EC2 — **배포 이력 (현재 서버 종료)** |
+| **커밋** | 전체 686커밋 중 본인 144커밋 |
+
+## 프로젝트 소개
+
+중고거래 플랫폼의 핵심 흐름인 **회원가입·로그인 → 상품 등록·검색 → 찜·모아보기 → 결제 → 실시간 채팅 → 관리자** 를 4명이 역할을 나눠 구현했습니다.
+
+거래가 성립하려면 “상품을 올리고, 대화하고, 돈을 내고, 리뷰를 남기는” 흐름이 끊기지 않아야 하기 때문에, 단순 CRUD보다 **화면과 상태가 계속 이어지는 구조**를 만드는 것이 목표였습니다. 특히 채팅은 상품 상세 → 판매자와 대화 → 결제로 이어지는 경로의 중심이라, 세션·인증·메시지 흐름을 함께 다뤄야 했습니다.
+
+## 내가 맡은 일
+
+### 팀장
+
+- 일정과 역할 분담, 진행 상황 공유 (설계 → 구현/테스트 → 발표 자료)
+- 저장소 운영과 README 정리 — 팀원이 함께 쓰는 문서를 계속 다듬었습니다.
+- 최종 발표 자료 정리
+
+### 실시간 채팅 (화면 + 기능)
+
+팀에서 상태 관리가 가장 까다로운 파트를 맡았습니다.
+
+| 구성 | 내용 |
+| :--- | :--- |
+| `ChatConfig` | `@EnableWebSocketMessageBroker` 설정, STOMP 엔드포인트 `/chat` 등록, 발행 prefix `/pub` |
+| `ChatController` | 메시지 매핑, 채팅방 입장·메시지 전송 처리 |
+| `EchoHandler` | 웹소켓 핸들러 |
+| `ChatRoomDto` / `ChatMessageDto` | 채팅방·메시지 모델 |
+| `ChatDao` / `ChatServiceImpl` | 채팅방·메시지 조회와 저장 |
+| 채팅 JSP | 채팅 목록·대화 화면 구현 |
+
+공통 설정도 함께 손봤습니다.
+
+- `pom.xml` — WebSocket/STOMP, JSON 변환 의존성 추가 (2023.08.30), Spring Security 5.7.5 관련 의존성 4종 추가 (2023.09.26)
+- Spring 설정(`WEB-INF/spring`) 정리
+
+## 배포 이력
+
+<details>
+<summary>AWS EC2 배포 (현재 서버 종료)</summary>
+
+2023년 당시 **AWS EC2** 인스턴스에 Tomcat 9와 Oracle 21c를 올려 실제로 접속 가능한 상태로 운영했습니다.
+프로젝트 종료 후 인스턴스를 정리해 **현재는 서버가 종료되어 접속할 수 없습니다.**
+
+| 항목 | 내용 |
+| :--- | :--- |
+| 접속 주소 (종료) | `http://ec2-3-34-124-55.ap-northeast-2.compute.amazonaws.com/` |
+| 데모 계정 (당시) | `rkwlakzpt` / `rkwlakzpt123` |
+| 구성 | AWS EC2 · Tomcat 9 · Oracle 21c |
+
+> 서버가 종료되어 링크는 동작하지 않습니다. 실행 화면은 아래 [화면 구성](#화면-구성) 섹션의 이미지를 참고해 주세요.
+
+</details>
+
+---
 
 <details>
 <summary>목차</summary>
